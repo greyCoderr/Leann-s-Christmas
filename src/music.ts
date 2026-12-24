@@ -1,4 +1,5 @@
-/* Background music. Starts with her first tap (phones do not allow it sooner), loops,
+/* Background music, on by default. Starts by itself where the browser allows it, otherwise
+   with her first tap anywhere (phones block sound before that). It loops,
    and pauses when she leaves the page. The bell on the parol screen turns it on and off. */
 import { content } from './content'
 import { h } from './dom'
@@ -26,6 +27,7 @@ export function startMusicOnFirstTap() {
     if (document.hidden) { resume = !song.paused; song.pause() }
     else if (resume && wanted) play()
   })
+  if (wanted) play() // on by default
 }
 
 export function bell(): HTMLElement | string {
@@ -35,13 +37,14 @@ export function bell(): HTMLElement | string {
     <path d="M16 2.500V5M13 26.500Q16 30 19 26.500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
     <path class="bell-off" d="M5 5L27 28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`)
   const show = () => {
-    b.classList.toggle('on', !song.paused)
-    b.setAttribute('aria-label', song.paused ? content.music.play : content.music.stop)
+    b.classList.toggle('on', wanted)
+    b.setAttribute('aria-label', wanted ? content.music.stop : content.music.play)
   }
   b.addEventListener('click', () => {
     wanted = song.paused
     try { localStorage.setItem(KEY, wanted ? 'on' : 'off') } catch { /* ignore */ }
     if (wanted) play(); else song.pause()
+    show()
   })
   song.addEventListener('play', show); song.addEventListener('pause', show)
   show()
