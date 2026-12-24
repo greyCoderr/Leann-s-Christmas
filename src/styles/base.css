@@ -1,0 +1,39 @@
+:root {
+  --night: #241a33; --panel: #4a3566; --ring: #7a5a96; --muted: #cdbfdc; --cream: #f2e8d5;
+  --lamp: #e8a33d; --fry: #f0c35a; --red: #b8392b; --wood: #a9703c; --paper: #c9a676; --ink: #3d2616;
+  --serif: 'Young Serif', Georgia, serif; --sans: Karla, system-ui, sans-serif; --hand: Caveat, cursive;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--night); color: var(--cream); font: 400 17px/1.5 var(--sans); -webkit-tap-highlight-color: transparent; }
+h1, h2, p, ul, figure { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 32px; } h2 { font-size: 28px; }
+h1:focus, h2:focus { outline: none; }
+svg, img { display: block; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--fry); outline-offset: 4px; }
+.muted { color: var(--muted); } .small { font-size: 15px; }
+
+.screen {
+  width: 100%; max-width: 460px; min-height: 100vh; min-height: 100svh; margin: 0 auto; display: flex; flex-direction: column;
+  padding: max(28px, env(safe-area-inset-top)) 28px max(24px, env(safe-area-inset-bottom));
+}
+.btn { width: 100%; min-height: 50px; padding: 10px 16px; border: 1.5px solid var(--cream); }
+.btn:active { background: var(--panel); }
+.btn.solid { background: var(--fry); border-color: var(--fry); color: var(--night); font-weight: 700; }
+.btn:disabled { opacity: .45; cursor: default; }
+.icon { width: 48px; height: 48px; display: grid; place-items: center; flex: none; }
+.link { min-height: 48px; padding: 0 6px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+
+/* cat faces */
+.eyes-happy, .eyes-asleep, .mouth-open { visibility: hidden; }
+.is-happy .eyes-open, .is-asleep .eyes-open { visibility: hidden; }
+.is-happy .eyes-happy, .is-asleep .eyes-asleep { visibility: visible; }
+.is-open-mouth .mouth-open { visibility: visible; } .is-open-mouth .mouth-shut { visibility: hidden; }
+.cat-head { transform-origin: 120px 160px; } .ear-l { transform-origin: 70px 80px; } .ear-r { transform-origin: 170px 80px; } .tail { transform-origin: 160px 268px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
