@@ -3,7 +3,7 @@ import { $, animate, esc, h, lines, print, wait } from '../dom'
 import { capizWindow, giftBox, lamp, paperSvg } from '../art/things'
 import { sittingCat } from '../art/cat'
 import { save, state } from '../state'
-import { earn, hasEarned, onDoubleTap, unlockSound } from '../eggs'
+import { earn, onDoubleTap, unlockSound } from '../eggs'
 
 /** Old brown paper with handwriting: used for the short note and the final letter. */
 export function paper(t: { greeting: string; body: string; signOff: string } = content.note) {
@@ -45,29 +45,28 @@ const BUILD: ((body: HTMLElement, ready: () => void) => string)[] = [
     body.append(pair, box, out)
     const reveal = () => {
       box.classList.add('open'); box.setAttribute('aria-label', 'The gift is open')
-      ;(box as HTMLButtonElement).disabled = true
       out.append(tag(c.gift))
       ready()
     }
     const open = async (amount: number) => {
+      if (box.classList.contains('open')) return earn('gift', amount) // open already: show the envelope again
       box.classList.add('open')
       save({ boxOpen: true })
       await wait(550)
+      if (!box.isConnected) return
       reveal()
-      animate(out, [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 500 })
-      out.scrollIntoView({ block: 'center', behavior: 'smooth' })
-      await wait(500)
-      if (box.isConnected && !hasEarned('gift')) earn('gift', amount)
+      earn('gift', amount)
+      out.scrollIntoView({ block: 'center' })
     }
     // one tap or two: wait a moment after the first to see which it is
     let first = 0
     const { giftOneTap, giftDoubleTap } = content.eggs.amounts
+    box.style.touchAction = 'manipulation'
     if (state.boxOpen) reveal()
-    else box.addEventListener('click', () => {
-      if (box.classList.contains('open')) return
+    box.addEventListener('click', () => {
       unlockSound()
-      if (first) { clearTimeout(first); open(giftDoubleTap) }
-      else first = window.setTimeout(() => open(giftOneTap), 380)
+      if (first) { clearTimeout(first); first = 0; open(giftDoubleTap) }
+      else first = window.setTimeout(() => { first = 0; open(giftOneTap) }, 450)
     })
     return c.title
   },

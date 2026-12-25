@@ -7,7 +7,6 @@ import { save, state } from '../state'
 import { pointLabels, wirePoints } from './parol'
 import { paper } from './reward'
 import { peso, totalEarned } from '../eggs'
-import { sendTotalEmail } from '../email'
 
 export function endingScreen(root: HTMLElement, o: { open: (i: number) => void; restart: () => void }) {
   const total = totalEarned()
@@ -31,7 +30,7 @@ export function endingScreen(root: HTMLElement, o: { open: (i: number) => void; 
   const wake = () => { cat.classList.remove('is-asleep'); cat.setAttribute('aria-label', 'The cat is awake') }
   const all = () => { for (let i = 0; i < 5; i++) setLit(svg, i, true); svg.classList.add('all-lit'); wake(); el.classList.add('shown') }
 
-  if (state.ended || calm()) { all(); save({ ended: true }); sendTotalEmail() }
+  if (state.ended || calm()) { all(); save({ ended: true }) }
   else (async () => {
     el.classList.add('playing')
     await wait(900)
@@ -43,7 +42,6 @@ export function endingScreen(root: HTMLElement, o: { open: (i: number) => void; 
     await wait(1300); if (!alive) return
     el.classList.remove('playing'); el.classList.add('shown')
     save({ ended: true })
-    sendTotalEmail()
   })()
   return () => { alive = false; }
 }

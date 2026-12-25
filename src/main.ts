@@ -8,7 +8,7 @@ import './styles/rewards.css'
 import './styles/games.css'
 import './styles/eggs.css'
 import type { Cleanup } from './dom'
-import { sendOpenEmailOnce } from './email'
+import { emailTest, forgetTotalEmail, sendOpenEmailOnce, sendTotalEmail } from './email'
 import { startMusicOnFirstTap } from './music'
 import { litCount, markDone, markLit, reset, state } from './state'
 import { parolScreen } from './screens/parol'
@@ -37,7 +37,10 @@ function home() {
   inside = false
   const fresh = justLit
   justLit = null
-  if (litCount() === 5) show(r => endingScreen(r, { open, restart }))
+  if (litCount() === 5) {
+    show(r => endingScreen(r, { open, restart }))
+    sendTotalEmail() // right away, so closing the page during the lights cannot lose it
+  }
   else show(r => parolScreen(r, { open, justLit: fresh }))
 }
 
@@ -57,10 +60,11 @@ function close() {
   clearTimeout(fallback)
   fallback = window.setTimeout(() => { if (inside) home() }, 250) // some in-app browsers ignore back()
 }
-function restart() { reset(); home() }
+function restart() { reset(); forgetTotalEmail(); home() }
 
 addEventListener('popstate', () => { if (inside) home() })
 
+sendOpenEmailOnce()
 home()
 startMusicOnFirstTap()
-sendOpenEmailOnce()
+emailTest()
