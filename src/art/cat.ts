@@ -53,8 +53,20 @@ export const sleepingCat = () => `
     <path d="M54 116C48 56 108 26 162 40C222 54 238 100 214 118Z" fill="${INK}" stroke="${LINE}" stroke-width="3.4" stroke-linejoin="round"/>
     <path d="M150 114C146 86 176 74 196 90" fill="none" stroke="${LINE}" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
   </g>
-  <g fill="none" stroke-linecap="round"><path d="M212 111C190 124 158 121 128 119" stroke="${LINE}" stroke-width="18"/><path d="M212 111C190 124 158 121 128 119" stroke="${INK}" stroke-width="11.4"/></g>
+  <g class="wag" fill="none" stroke-linecap="round"><path d="M212 111C190 124 158 121 128 119" stroke="${LINE}" stroke-width="18"/><path d="M212 111C190 124 158 121 128 119" stroke="${INK}" stroke-width="11.4"/></g>
   <g transform="translate(-2 20) scale(.62)">${catHead()}</g>
+</svg>`
+
+/** The tiny figurine: a white cat with black and orange patches on her back. */
+export const calicoCat = () => `<svg class="cat" viewBox="0 0 118 128" aria-hidden="true">
+  <defs><clipPath id="calico"><path d="M34 58C30 80 28 104 30 120H88C104 120 108 100 100 82C92 62 74 48 58 46Z"/></clipPath></defs>
+  <g fill="none" stroke-linecap="round"><path d="M88 114C108 116 114 98 106 88" stroke="#8D7BA0" stroke-width="13"/><path d="M88 114C108 116 114 98 106 88" stroke="#FBF7EF" stroke-width="8.500"/><path d="M109 97C110 93 108 90 106 88" stroke="#1C1526" stroke-width="8.500"/></g>
+  <path d="M34 58C30 80 28 104 30 120H88C104 120 108 100 100 82C92 62 74 48 58 46Z" fill="#FBF7EF"/>
+  <g clip-path="url(#calico)"><path d="M62 40C60 56 72 66 84 62C96 58 92 40 78 38Z" fill="#1C1526"/><path d="M78 68C72 80 80 94 94 92C112 90 112 68 98 62C90 59 82 60 78 68Z" fill="#E08A2E"/><path d="M84 98C78 106 84 116 94 114C106 112 104 98 96 95C91 93 87 94 84 98Z" fill="#1C1526"/></g>
+  <path d="M34 58C30 80 28 104 30 120H88C104 120 108 100 100 82C92 62 74 48 58 46M46 119V98M60 119C58 108 70 98 80 104" fill="none" stroke="#8D7BA0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14 34L13 7L30 19Q41 15 52 19L69 7L68 34C74 54 60 66 41 66C22 66 8 54 14 34Z" fill="#FBF7EF" stroke="#8D7BA0" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M52 19L69 7L68 33C60 32 53 27 52 19Z" fill="#E08A2E"/><path d="M14 33L13 7L30 19C29 27 22 32 14 33Z" fill="#1C1526"/>
+  <path d="M27 42q4-5 8 0M47 42q4-5 8 0" fill="none" stroke="#1C1526" stroke-width="3" stroke-linecap="round"/><path d="M38 49H44L41 53Z" fill="#D98BA0" stroke="#D98BA0" stroke-width="1.500" stroke-linejoin="round"/><path d="M41 53q-2 5-7 3M41 53q2 5 7 3" fill="none" stroke="#1C1526" stroke-width="1.800" stroke-linecap="round"/>
 </svg>`
 
 /** Cat looking out over a window sill: head with two paws. */

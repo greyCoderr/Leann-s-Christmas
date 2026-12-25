@@ -1,9 +1,7 @@
 .peg { position: absolute; top: -18px; right: -18px; width: 48px; height: 48px; display: grid; place-items: center; }
 .peg i { width: 13px; height: 13px; border-radius: 50%; background: var(--fry); border: 2px solid #7d4f28; }
 .toy { position: absolute; left: 0; bottom: 5.5%; width: 48px; height: 54px; display: grid; place-items: end center; }
-.toy .cat { height: 40px; }
-.reward-1 .print { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.reward-1 .print img { pointer-events: none; }
+.toy .cat { height: 48px; }
 
 .earned { width: 300px; max-width: calc(100vw - 40px); padding: 0; border: 0; background: none; color: var(--cream); overflow: visible; text-align: center; }
 .earned::backdrop { background: rgba(18, 12, 28, .97); }
@@ -32,3 +30,32 @@
 /* padding makes the word easy to hold; the margin keeps it in place */
 .hold-word { display: inline-block; padding: 10px 14px; margin: -10px -14px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: color .5s; }
 .hold-word.holding { color: var(--lamp); transition: color var(--hold) linear; }
+
+.loop { position: absolute; left: 50%; top: -6px; width: 64px; height: 62px; margin-left: -32px; z-index: 2; }
+
+/* the next part of the star to tap */
+.point.next:not(.lit) .half { animation: invite 2.6s ease-in-out infinite; }
+.point.next:not(.lit) .edge { animation: invite-edge 2.6s ease-in-out infinite; }
+@keyframes invite { 50% { fill: #8a65ad; } }
+@keyframes invite-edge { 50% { stroke: var(--fry); stroke-width: 4.5; } }
+
+/* the cat once she is awake: looks around, blinks, flicks an ear, swishes her tail */
+.sleeper { overflow: visible; }
+.sleeper:not(.is-asleep) .breath { animation: breathe 2.2s ease-in-out infinite alternate; transform-origin: 130px 118px; }
+.sleeper:not(.is-asleep) .wag { animation: wag 3.6s ease-in-out infinite; transform-origin: 212px 111px; }
+.sleeper:not(.is-asleep) .cat-head { animation: look 9s ease-in-out infinite; }
+.sleeper:not(.is-asleep) .pupils { animation: glance 9s ease-in-out infinite; }
+.sleeper:not(.is-asleep) .eyes-open { animation: blink 4.5s linear infinite; transform-origin: 120px 98px; }
+.sleeper:not(.is-asleep) .ear-l { animation: ear 9s ease-in-out infinite; }
+.sleeper:not(.is-asleep) .ear-r { animation: ear 9s ease-in-out -5.2s infinite reverse; }
+@keyframes wag { 0%, 100% { transform: rotate(0); } 22% { transform: rotate(20deg); } 38% { transform: rotate(8deg); } 58% { transform: rotate(26deg); } 78% { transform: rotate(3deg); } }
+@keyframes look {
+  0%, 12%, 100% { transform: none; }
+  20%, 34% { transform: translate(-9px, 0) rotate(-9deg); }
+  44%, 52% { transform: translate(0, -7px) rotate(0); }
+  62%, 78% { transform: translate(10px, 1px) rotate(10deg); }
+  88% { transform: translate(0, 5px) rotate(0); }
+}
+@keyframes glance { 0%, 14%, 100% { transform: none; } 20%, 34% { transform: translateX(-7px); } 44%, 52% { transform: translateY(-5px); } 62%, 78% { transform: translateX(7px); } 88% { transform: none; } }
+@keyframes blink { 0%, 44%, 48%, 90%, 100% { transform: none; } 46%, 95% { transform: scaleY(.06); } }
+@keyframes ear { 0%, 36%, 46%, 100% { transform: none; } 38%, 42% { transform: rotate(-13deg); } 40%, 44% { transform: rotate(3deg); } }

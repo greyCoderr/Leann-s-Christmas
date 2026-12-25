@@ -5,7 +5,7 @@ import { $, animate, esc, h } from './dom'
 export type Egg = 'misty' | 'puzzle' | 'gift' | 'windows' | 'lamp'
 const KEY = 'herparol_earned'
 const PLACE: Record<Egg, string> = {
-  misty: 'Misty window', puzzle: 'Puzzle photo', gift: 'Gift box', windows: "Where's the cat?", lamp: 'Hold the light',
+  misty: 'Misty window', puzzle: 'Puzzle gift tag', gift: 'Gift box', windows: "Where's the cat?", lamp: 'Hold the light',
 }
 
 let earned: Partial<Record<Egg, number>> = {}

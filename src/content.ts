@@ -32,7 +32,7 @@ export const content = {
   },
 
   greeting: ['Merry Christmas,', nickname],
-  parolHint: 'Tap a point to light it.',
+  parolHint: 'The star has five parts. Tap each one to play a game and light it up.',
   insideJoke: 'Rocky approved this website. He was paid in fries. :)',
 
   // Order: top point first, then clockwise.

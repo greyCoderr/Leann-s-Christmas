@@ -33,5 +33,8 @@ export function parolScreen(root: HTMLElement, o: { open: (i: number) => void; j
   state.lit.forEach((on, i) => setLit(svg, i, on && i !== o.justLit))
   const t = o.justLit !== null ? setTimeout(() => setLit(svg, o.justLit!, true), 450) : 0
   wirePoints(svg, o.open)
+  // the next unlit part breathes softly, to show where to tap
+  const next = state.lit.indexOf(false)
+  svg.querySelector(`[data-i="${next}"]`)?.classList.add('next')
   return () => clearTimeout(t)
 }

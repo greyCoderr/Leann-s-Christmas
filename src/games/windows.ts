@@ -1,7 +1,7 @@
 import type { Game } from '../screens/game'
 import { h, wait } from '../dom'
 import { capizWindow } from '../art/things'
-import { sittingCat } from '../art/cat'
+import { calicoCat } from '../art/cat'
 import { content } from '../content'
 import { earn, onDoubleTap } from '../eggs'
 
@@ -39,7 +39,7 @@ export const windows: Game = ({ stage, say, finish }) => {
     w.setAttribute('aria-label', `Window ${cat + 1}, closed, ${cls === 'hint-tail' ? 'a tail' : 'an ear'} is showing`)
     clue = window.setTimeout(() => w.classList.remove(cls), 3200)
   }
-  const toy = h(`<button class="toy" aria-label="A tiny cat figurine">${sittingCat('is-happy', 'Figurine')}</button>`)
+  const toy = h(`<button class="toy" aria-label="A tiny cat figurine">${calicoCat()}</button>`)
   onDoubleTap(toy, () => earn('windows', content.eggs.amounts.windows))
   el.append(toy)
   stage.append(el)

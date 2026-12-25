@@ -27,9 +27,12 @@ const BUILD: ((body: HTMLElement, ready: () => void) => string)[] = [
 
   (body, ready) => {
     const c = content.puzzle
-    const photo = print(c.photo, c.alt, '[PHOTO_1]', '', 'big')
-    onDoubleTap(photo, () => earn('puzzle', content.eggs.amounts.puzzle))
-    body.append(photo, tag(c.gift))
+    const gift = tag(c.gift)
+    // hidden: double-tap the red string loop on the tag
+    const loop = h('<button class="loop" aria-label="The red string"></button>')
+    onDoubleTap(loop, () => earn('puzzle', content.eggs.amounts.puzzle))
+    gift.append(loop)
+    body.append(print(c.photo, c.alt, '[PHOTO_1]', '', 'big'), gift)
     ready()
     return c.title
   },
