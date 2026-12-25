@@ -40,7 +40,7 @@ export const content = {
     { title: 'Misty window', how: 'Wipe the mist to read the note.' },
     { title: 'Put us together', how: 'Tap two pieces to swap them.' },
     { title: 'Feed Rocky', how: 'Drag the fries to Rocky.' },
-    { title: "Where's the cat?", how: 'Find the window the cat is hiding in.' },
+    { title: "Where's Rocky?", how: 'Find the window where Rocky is hiding in.' },
     { title: 'Hold the light', how: 'Press and hold until it is warm.' },
   ],
 
