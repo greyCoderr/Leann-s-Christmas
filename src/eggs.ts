@@ -42,7 +42,12 @@ function modal(place: string, amount: number, again: boolean) {
       <path transform="translate(150 215)" d="M0-19L4.7-6.4L18-5.9L7.6 2.5L11.2 15.4L0 8L-11.2 15.4L-7.6 2.5L-18-5.9L-4.7-6.4Z" fill="#F0C35A"/>
       <path transform="translate(150 215)" d="M0 0V-19M0 0L18-5.9M0 0L11.2 15.4M0 0L-11.2 15.4M0 0L-18-5.9" stroke="#B57A1F" stroke-width="1"/></svg>
   </div><button>${esc(c.button)}</button></dialog>`) as HTMLDialogElement
-  d.addEventListener('click', e => { if (!(e.target as Element).closest('.slip')) d.close() })
+  // lifting the finger that opened it must not close it: wait for a new touch (detail 0 = keyboard)
+  let touched = false
+  d.addEventListener('pointerdown', () => { touched = true })
+  d.addEventListener('click', e => {
+    if ((touched || e.detail === 0) && !(e.target as Element).closest('.slip')) d.close()
+  })
   d.addEventListener('close', () => d.remove())
   document.body.append(d)
   d.showModal()
@@ -58,6 +63,23 @@ export function onDoubleTap(el: HTMLElement, fn: () => void) {
     const now = performance.now()
     if (now - last < 450) { last = 0; fn() } else last = now
   })
+}
+
+/** Press and keep holding. The word slowly warms up, and cools again if she lets go early. */
+export function onHold(el: HTMLElement, ms: number, fn: () => void): () => void {
+  let t = 0
+  const stop = () => { clearTimeout(t); el.classList.remove('holding') }
+  el.style.setProperty('--hold', ms + 'ms')
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault()
+    try { el.setPointerCapture(e.pointerId) } catch { /* ignore */ }
+    stop()
+    el.classList.add('holding')
+    t = window.setTimeout(() => { stop(); fn() }, ms)
+  })
+  for (const e of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(e, stop)
+  el.addEventListener('contextmenu', e => e.preventDefault())
+  return stop
 }
 
 /* ---------- the little sound when an envelope opens (file set in content.ts) ---------- */
@@ -81,3 +103,5 @@ function playSound() {
   chime.currentTime = 0
   chime.play().catch(() => { /* ignore */ })
 }
+// A hold is not a tap, so get the sound ready on her very first tap anywhere.
+document.addEventListener('click', unlockSound, { once: true })

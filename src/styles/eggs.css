@@ -28,3 +28,7 @@
 @media (max-width: 379px) { .bell { top: 4px; right: 6px; } }
 
 .email-test { position: fixed; inset: 0; z-index: 9; margin: 0; padding: 28px; overflow: auto; background: var(--night); color: var(--cream); font: 16px/1.6 monospace; white-space: pre-wrap; }
+
+/* padding makes the word easy to hold; the margin keeps it in place */
+.hold-word { display: inline-block; padding: 10px 14px; margin: -10px -14px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: color .5s; }
+.hold-word.holding { color: var(--lamp); transition: color var(--hold) linear; }

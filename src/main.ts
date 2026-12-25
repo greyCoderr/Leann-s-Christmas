@@ -9,6 +9,7 @@ import './styles/games.css'
 import './styles/eggs.css'
 import type { Cleanup } from './dom'
 import { emailTest, forgetTotalEmail, sendOpenEmailOnce, sendTotalEmail } from './email'
+import { unlockSound } from './eggs'
 import { startMusicOnFirstTap } from './music'
 import { litCount, markDone, markLit, reset, state } from './state'
 import { parolScreen } from './screens/parol'
@@ -67,4 +68,5 @@ addEventListener('popstate', () => { if (inside) home() })
 sendOpenEmailOnce()
 home()
 startMusicOnFirstTap()
+document.addEventListener('click', unlockSound, { once: true }) // so a held egg can make a sound later
 emailTest()

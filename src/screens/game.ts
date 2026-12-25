@@ -1,6 +1,6 @@
 import { content } from '../content'
 import { $, esc, h, type Cleanup } from '../dom'
-import { earn, onDoubleTap } from '../eggs'
+import { earn, onHold } from '../eggs'
 import { closeIcon } from '../art/things'
 import { misty } from '../games/misty'
 import { puzzle } from '../games/puzzle'
@@ -34,7 +34,13 @@ export function gameScreen(root: HTMLElement, i: number, o: { close: () => void;
   const skip = $<HTMLButtonElement>(el, '.skip')
   skip.addEventListener('click', finish)
   const t = i === 0 ? 0 : setTimeout(() => { skip.hidden = false }, 30_000) // no skip on the misty window
-  if (i === 4) onDoubleTap($(el, 'h2'), () => earn('lamp', content.eggs.amounts.lamp))
+  let stopHold: Cleanup = () => {}
+  if (i === 4) { // hidden: hold only the word "light" in the title for 3 seconds
+    const h2 = $(el, 'h2')
+    h2.innerHTML = esc(g.title).replace(/light/i, w => `<span class="hold-word">${w}</span>`)
+    const word = h2.querySelector<HTMLElement>('.hold-word')
+    if (word) stopHold = onHold(word, 3000, () => earn('lamp', content.eggs.amounts.lamp))
+  }
 
   let stop: Cleanup = () => {}
   try {
@@ -43,5 +49,5 @@ export function gameScreen(root: HTMLElement, i: number, o: { close: () => void;
     console.error(err)
     setTimeout(finish) // a broken game must never block her: go straight to the reward
   }
-  return () => { over = true; clearTimeout(t); stop() }
+  return () => { over = true; clearTimeout(t); stopHold(); stop() }
 }
